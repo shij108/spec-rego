@@ -39,6 +39,7 @@ function bodyEnabled(p) {
   return false;
 }
 
+
 // The `not` entry of the literal table. `token` is the `not` token, already consumed.
 function parseNot(p, token) {
   if ((p.at('{') || p.at('(')) && bodyEnabled(p)) {
@@ -69,7 +70,6 @@ function* evalNot(literal, env) {
   const found = !solutions.next().done;
   solutions.return?.();
   if (!found) yield env;
-  
-}
+  }
 
 defineNode('Not', evalNot);
